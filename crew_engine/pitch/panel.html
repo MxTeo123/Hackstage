@@ -1,0 +1,25 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soft and Kraff / Live</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:3vw 5vw;background:#100e18;color:white;font:1.55vw Arial}header,.stats,main,.line{display:flex;justify-content:space-between;align-items:center}header{color:#d8ff47;font-weight:bold}strong{display:block;font-size:3.8vw}small{color:#c4c0cf;font-size:1.15vw}h1{font-size:3.6vw;letter-spacing:-.05em;margin:2vw 0}.stats{margin-bottom:2vw}main{align-items:flex-start;gap:3vw}section{flex:1}img{width:100%}aside{width:20vw;text-align:center}h3{min-height:4.6vw;margin:0;font-size:1.65vw}progress{width:100%;height:1vw;accent-color:#d8ff47;margin:.5vw 0 1vw}section+section progress{accent-color:#ff93d2}footer{margin-top:1.6vw;color:#d8ff47;line-height:1.4}a{color:white}
+@media(max-width:760px){body{font-size:16px}main,.stats{flex-wrap:wrap;gap:20px}section{flex:100%}aside{width:190px}small,h3{font-size:15px}strong,h1{font-size:28px}progress{height:12px}h3{margin-bottom:12px}}
+</style>
+<header>SOFT AND KRAFF / CREW ENGINE <span id="state">Conectare…</span></header>
+<h1>Ce a ales sala?</h1><div class="stats"></div><main></main><footer></footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let prev=''
+async function update(){
+try{
+const r=await fetch('/live/data',{signal:AbortSignal.timeout(4500)})
+if(!r.ok)throw Error()
+const d=await r.json()
+$('#state').textContent='LIVE  /  '+new Date().toLocaleTimeString('ro-RO')
+if(prev===JSON.stringify(d))return
+$('.stats').innerHTML=[[d.visits,'Accesări link QR'],[d.browsers,'Browsere distincte'],[d.complete,'Ambele răspunsuri'],[d.browsers?Math.round(100*d.complete/d.browsers)+'%':'—','Finalizare'],[d.tickets,'Bilete demo'],[d.revenue+' lei','Vânzări simulate']].map(([n,s])=>'<div><strong>'+n+'</strong><small>'+s+'</small></div>').join('')
+$('main').innerHTML=d.qs.map(q=>'<section><h3>'+esc(q.ro)+'</h3>'+q.options.map(o=>'<div class="line">'+esc(o.ro)+'<b>'+o.n+' / '+(q.total?Math.round(100*o.n/q.total)+'%':'—')+'</b></div><progress value="'+o.n+'" max="'+(q.total||1)+'"></progress>').join('')+'<small>'+q.total+' răspunsuri</small></section>').join('')+'<aside><img src="/live/qr"><small>'+esc(d.url)+'</small></aside>'
+const leaders=d.qs.map(q=>q.options.filter(o=>o.n&&o.n===Math.max(...q.options.map(x=>x.n))).map(o=>o.ro).join(' / '))
+$('footer').textContent=leaders.length===2&&leaders.every(Boolean)?'Propunere de test pentru publicul din sală. Artist în reclamă — '+leaders[0]+'. Gen pentru recomandări — '+leaders[1]+'. Comparăm comenzile cu o ofertă generică.':'Scanează codul și alege un artist și un gen muzical. Voturile apar pe măsură ce răspunzi.'
+prev=JSON.stringify(d)
+}catch{$('#state').textContent='Reconectare… Datele pot fi vechi.'}finally{setTimeout(update,1500)}
+} update()
+</script></html>

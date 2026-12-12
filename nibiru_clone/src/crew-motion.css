@@ -1,0 +1,631 @@
+/* Crew journey motion: step entrances, progress bar, answer picks, reveal (confetti, code, stamp, shine).
+   The same file lives in beach_please_clone/src and nibiru_clone/src: keep both copies identical.
+   Colours come from --cr-acc, --cr-acc2 and --cr-glow, which each app's style.css sets.
+   Only transform and opacity animate, so it stays smooth on phones. */
+:root {
+  --cr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cr-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- a step comes in: its parts rise one after another ---------- */
+.cr-enter > * {
+  animation: cr-rise 0.6s var(--cr-ease) backwards;
+}
+.cr-enter > :nth-child(2) { animation-delay: 40ms; }
+.cr-enter > :nth-child(3) { animation-delay: 90ms; }
+.cr-enter > :nth-child(4) { animation-delay: 140ms; }
+.cr-enter > :nth-child(5) { animation-delay: 190ms; }
+.cr-enter > :nth-child(6) { animation-delay: 240ms; }
+.cr-enter > :nth-child(7) { animation-delay: 290ms; }
+.cr-enter > :nth-child(8) { animation-delay: 340ms; }
+.cr-enter > :nth-child(9) { animation-delay: 390ms; }
+.cr-enter > :nth-child(10) { animation-delay: 440ms; }
+.cr-enter > :nth-child(n + 11) { animation-delay: 480ms; }
+.cr-enter > .cr-confetti {
+  animation: none;
+}
+/* a new question slides in from the right */
+.cr-slide > * {
+  animation-name: cr-slidein;
+}
+/* questions follow each other quickly; the answered one slides out to the left */
+.cr-slide > :nth-child(2) { animation-delay: 0ms; }
+.cr-slide > :nth-child(3) { animation-delay: 40ms; }
+.cr-slide > :nth-child(4) { animation-delay: 80ms; }
+.cr.cr-slide .cr-choice {
+  animation-delay: calc(90ms + var(--d, 0) * 50ms);
+}
+.cr-leave > :not(.cr-flow) {
+  animation: cr-out 0.2s ease-in forwards !important;
+}
+@keyframes cr-out {
+  to {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+@keyframes cr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes cr-slidein {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+
+/* ---------- progress through the flow ---------- */
+.cr-flow {
+  height: 4px;
+  margin: 14px 0 0;
+  border-radius: 9px;
+  background: rgba(128, 128, 128, 0.22);
+  overflow: hidden;
+}
+.cr-flow i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cr-acc), var(--cr-acc2));
+  transform-origin: left center;
+  transform: scaleX(var(--b));
+  animation: cr-grow 0.8s var(--cr-ease) 0.1s backwards;
+}
+.cr-enter > .cr-flow {
+  animation: none;
+}
+@keyframes cr-grow {
+  from {
+    transform: scaleX(var(--a));
+  }
+}
+
+/* ---------- answers: they pop in, the tapped one lights up, the rest step back ---------- */
+.cr .cr-choice {
+  transition:
+    transform 0.4s var(--cr-spring),
+    opacity 0.35s ease,
+    filter 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.2s ease;
+  animation: cr-pop 0.55s var(--cr-spring) backwards;
+  animation-delay: calc(160ms + var(--d, 0) * 60ms);
+  -webkit-tap-highlight-color: transparent;
+}
+.cr-choice img {
+  transition: transform 0.7s var(--cr-ease);
+}
+.cr-choice:active {
+  transform: scale(0.96);
+}
+.cr-choices.picking {
+  pointer-events: none;
+}
+.cr-choice.picked {
+  z-index: 2;
+  transform: scale(1.045);
+  border-color: var(--cr-acc);
+  box-shadow:
+    0 0 0 2px var(--cr-acc),
+    0 12px 36px var(--cr-glow);
+}
+.cr-choice.picked img {
+  transform: scale(1.08);
+}
+.cr-choice.unpicked {
+  opacity: 0.25;
+  transform: scale(0.93);
+  filter: grayscale(0.8);
+}
+.cr-choice.picked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 55%, var(--cr-glow), transparent 68%);
+  animation: cr-flash 0.6s ease-out both;
+  pointer-events: none;
+}
+.cr-tick {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cr-acc);
+  color: #000;
+  font: normal 900 16px/1 system-ui, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  animation: cr-tickin 0.45s var(--cr-spring) both;
+}
+@keyframes cr-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+}
+@keyframes cr-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes cr-tickin {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+}
+
+/* ---------- reveal ---------- */
+.cr-flip {
+  display: inline-block;
+  white-space: nowrap;
+  perspective: 600px;
+}
+.cr-flip span {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  animation: cr-flipin 0.65s var(--cr-spring) backwards;
+  animation-delay: calc(280ms + var(--d, 0) * 75ms);
+}
+@keyframes cr-flipin {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em) rotateX(-90deg) scale(0.8);
+  }
+}
+.cr-enter > .cr-stamp {
+  animation: cr-stamp 0.75s var(--cr-spring) 0.75s backwards;
+}
+@keyframes cr-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.5) rotate(-5deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96) rotate(0.6deg);
+  }
+}
+.cr-fadein {
+  animation: cr-rise 0.7s var(--cr-ease) backwards;
+}
+
+/* a light sweep across a card, every few seconds */
+.cr-shine {
+  position: relative;
+  overflow: hidden;
+}
+.cr-shine::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: cr-sweep 3.4s ease-in-out 1.3s infinite;
+  pointer-events: none;
+}
+@keyframes cr-sweep {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(380%) skewX(-18deg);
+  }
+}
+
+/* the main button breathes a soft glow */
+.cr-go {
+  position: relative;
+}
+.cr-go::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 26px 2px var(--cr-glow);
+  opacity: 0;
+  animation: cr-breathe 2.6s ease-in-out 1.4s infinite;
+  pointer-events: none;
+}
+@keyframes cr-breathe {
+  50% {
+    opacity: 1;
+  }
+}
+.cr button,
+.cr .cr-a {
+  transition:
+    transform 0.18s var(--cr-ease),
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+.cr button:active:not(:disabled),
+.cr .cr-a:active {
+  transform: scale(0.97);
+}
+
+/* confetti: a burst from the middle that falls with gravity */
+.cr-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cr-confetti i {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  border-radius: 2px;
+  opacity: 0;
+  animation-name: cr-paper;
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+}
+.cr-confetti i.o {
+  border-radius: 50%;
+}
+.cr-confetti .c0 {
+  background: var(--cr-acc);
+}
+.cr-confetti .c1 {
+  background: var(--cr-acc2);
+}
+.cr-confetti .c2 {
+  background: #ffcc33;
+}
+.cr-confetti .c3 {
+  background: #fff;
+}
+@keyframes cr-paper {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1) rotate(calc(var(--r) * 0.4)) rotateY(180deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x) * 1.35), calc(-50% + var(--y) + 70vh)) scale(0.9) rotate(var(--r)) rotateY(720deg);
+  }
+}
+
+/* ---------- start of the journey and the welcome screen ---------- */
+.cr-stack img {
+  animation: cr-bob 3.2s ease-in-out infinite;
+}
+.cr-stack img:nth-child(2) { animation-delay: -0.6s; }
+.cr-stack img:nth-child(3) { animation-delay: -1.2s; }
+.cr-stack img:nth-child(4) { animation-delay: -1.8s; }
+.cr-stack img:nth-child(5) { animation-delay: -2.4s; }
+@keyframes cr-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.cr-journey.done .cr-me .cr-av {
+  animation: cr-avpop 0.8s var(--cr-spring) 0.3s backwards;
+  box-shadow: 0 0 0 0 var(--cr-glow);
+}
+@keyframes cr-avpop {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-12deg);
+  }
+}
+.cr-have {
+  margin: 4px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--cr-acc);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-enter > *,
+  .cr-choice,
+  .cr-tick,
+  .cr-flip span,
+  .cr-flow i,
+  .cr-stack img,
+  .cr-fadein,
+  .cr-journey.done .cr-me .cr-av {
+    animation: none !important;
+  }
+  .cr-shine::after,
+  .cr-go::after,
+  .cr-confetti {
+    display: none;
+  }
+  .cr-choice,
+  .cr-choice img,
+  .cr button {
+    transition: none;
+  }
+}
+
+/* artist photos: keep faces in frame, and the odd last card stays a centered square instead of a wide strip */
+.cr-choices.cr-ppl .cr-choice img {
+  object-position: center 30%;
+}
+.cr-choices.cr-ppl .cr-choice:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 5px);
+  aspect-ratio: 1;
+}
+
+/* ---------- UGC: Animate (phone-sized vertical clip with the person's overlays) ---------- */
+.cr-ugc-cta {
+  position: relative;
+  overflow: hidden;
+}
+.cr-ugc-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: cr-ugc-sheen 3.2s ease-in-out 1s infinite;
+  pointer-events: none;
+}
+@keyframes cr-ugc-sheen {
+  0%,
+  55% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+.cr-ugc-phone {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 9 / 16;
+  margin: 10px auto 16px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #0b0b10;
+  border: 3px solid var(--cr-acc, #d8ff47);
+  box-shadow: 0 0 40px var(--cr-glow, rgba(216, 255, 71, 0.3)), 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.cr-ugc-phone video,
+.cr-ugc-phone .still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cr-ugc-phone.intro .still {
+  animation: cr-ugc-breathe 4s ease-in-out infinite;
+}
+@keyframes cr-ugc-breathe {
+  50% {
+    transform: scale(1.05);
+  }
+}
+.cr-ugc-phone.making .still {
+  filter: saturate(1.3) brightness(0.75);
+  transform: scale(1.08);
+  transition: transform 5s linear;
+}
+.cr-ugc-phone.done video {
+  animation: cr-ugc-in 0.7s var(--cr-ease) both;
+}
+@keyframes cr-ugc-in {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+.cr-ugc-making {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+}
+.cr-ugc-making b {
+  font-size: 15px;
+  line-height: 1.3;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+.cr-ugc-making .scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--cr-acc, #d8ff47) 45%, transparent), transparent);
+  animation: cr-ugc-scan 1.6s ease-in-out infinite alternate;
+}
+@keyframes cr-ugc-scan {
+  from {
+    top: -90px;
+  }
+  to {
+    top: 100%;
+  }
+}
+.cr-ugc-making .ring {
+  --p: 0;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: conic-gradient(var(--cr-acc, #d8ff47) calc(var(--p) * 360deg), rgba(255, 255, 255, 0.15) 0);
+  -webkit-mask: radial-gradient(circle, transparent 28px, #000 29px);
+  mask: radial-gradient(circle, transparent 28px, #000 29px);
+  transition: --p 1s;
+}
+.cr-ugc-steps {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  opacity: 0.55;
+}
+.cr-ugc-steps li::before {
+  content: "○ ";
+}
+.cr-ugc-steps li.on {
+  opacity: 1;
+  font-weight: 700;
+}
+.cr-ugc-steps li.on::before {
+  content: "◐ ";
+}
+.cr-ugc-steps li.done::before {
+  content: "✓ ";
+}
+.cr-ugc-steps li.on,
+.cr-ugc-steps li.done {
+  color: inherit;
+}
+.cr-ugc-steps:has(li.on) {
+  opacity: 1;
+}
+.cr-ugc-steps li:not(.on):not(.done) {
+  opacity: 0.5;
+}
+.cr-ugc-tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+  animation: cr-rise 0.6s var(--cr-ease) 0.4s backwards;
+}
+.cr-ugc-me {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--cr-acc, #d8ff47), 0 6px 18px rgba(0, 0, 0, 0.5);
+  animation: cr-pop 0.55s var(--cr-spring) 0.5s backwards;
+}
+.cr-ugc-cap {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 10px 12px 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.75));
+  backdrop-filter: blur(6px);
+  color: #fff;
+  text-align: left;
+  animation: cr-rise 0.6s var(--cr-ease) 0.7s backwards;
+}
+.cr-ugc-cap b {
+  font-size: 13px;
+}
+.cr-ugc-cap p {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.cr-ugc-cap .code {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cr-acc, #d8ff47);
+  color: #0b0b10;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- style picker (chibi 3D / Memphis flat), shared by the avatar page and the UGC screen ---------- */
+.cr-style {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 4px;
+}
+.cr-style-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cr-style-row button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 8px 12px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.cr-style-row button img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  background: #121018;
+}
+.cr-style-row button.on {
+  border-color: var(--cr-acc, #d8ff47);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cr-acc, #d8ff47) 22%, transparent), 0 10px 30px var(--cr-glow, rgba(216, 255, 71, 0.25));
+  transform: translateY(-2px);
+}
+.cr-style-row button.on::after {
+  content: "✓";
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--cr-acc, #d8ff47);
+  color: #0b0b10;
+  font-size: 14px;
+}
+.cr-style-row button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

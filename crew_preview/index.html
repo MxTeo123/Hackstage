@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><link rel="stylesheet" href="style.css" /><title>
+    Nibiru · Crew preview
+  </title>
+  <body class="gallery">
+    <div class="top">
+      <div class="actions">
+        <img src="assets/logo.svg" alt="Nibiru" /><span
+          >HACKSTAGE / PREVIEW</span
+        >
+      </div>
+      <a class="link" href="start.html">Start demo ↗</a>
+    </div>
+    <div class="line intro">
+      <div>
+        <h1>Bring your <strong>crew.</strong></h1>
+        <p>Six interactive screens · Sample data</p>
+      </div>
+      <div class="arrows">
+        <button aria-label="Previous" onclick="move(-1)">←</button
+        ><button aria-label="Next" onclick="move(1)">→</button>
+      </div>
+    </div>
+    <div class="rail">
+      <section class="frame">
+        <a class="line" href="start.html"
+          ><div><span class="num">01</span>After checkout</div>
+          ↗</a
+        ><iframe title="After checkout" src="start.html"></iframe>
+      </section>
+      <section class="frame">
+        <a class="line" href="invite.html"
+          ><div><span class="num">02</span>Personal QR</div>
+          ↗</a
+        ><iframe title="Personal QR" src="invite.html"></iframe>
+      </section>
+      <section class="frame">
+        <a class="line" href="guest.html"
+          ><div><span class="num">03</span>Friend’s invitation</div>
+          ↗</a
+        ><iframe title="Friend’s invitation" src="guest.html"></iframe>
+      </section>
+      <section class="frame">
+        <a class="line" href="joined.html"
+          ><div><span class="num">04</span>Friend’s confirmation</div>
+          ↗</a
+        ><iframe title="Friend’s confirmation" src="joined.html"></iframe>
+      </section>
+      <section class="frame">
+        <a class="line" href="progress.html"
+          ><div><span class="num">05</span>Crew progress</div>
+          ↗</a
+        ><iframe title="Crew progress" src="progress.html"></iframe>
+      </section>
+      <section class="frame">
+        <a class="line" href="reward.html"
+          ><div><span class="num">06</span>Reward unlocked</div>
+          ↗</a
+        ><iframe title="Reward unlocked" src="reward.html"></iframe>
+      </section>
+    </div>
+    <script>
+      function move(d) {
+        const rail = document.querySelector(".rail");
+        rail.scrollBy({
+          left: d * (rail.firstElementChild.offsetWidth + 24),
+          behavior: "smooth",
+        });
+      }
+    </script>
+  </body>
+</html>

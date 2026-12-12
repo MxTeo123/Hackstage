@@ -1,0 +1,154 @@
+{
+  "events": [
+    [
+      24,
+      "Nebula X Festival",
+      "22 – 25 Jul 2027",
+      199
+    ],
+    [
+      22,
+      "Rock Days",
+      "31 Jul – 1 Aug 2027",
+      239
+    ],
+    [
+      19,
+      "Galaxia Festival",
+      "15 – 18 Jul 2027",
+      539
+    ],
+    [
+      23,
+      "K-Pop Days",
+      "6 – 8 Aug 2027",
+      439
+    ],
+    [
+      20,
+      "Stardust",
+      "13 – 15 Aug 2027",
+      239
+    ],
+    [
+      21,
+      "Retrograde",
+      "27 – 29 Aug 2027",
+      469
+    ]
+  ],
+  "locations": [
+    [
+      17,
+      "Nibiru Promenade",
+      "24 Jun – 5 Sep 2027",
+      15
+    ],
+    [
+      56,
+      "The Beer Garden"
+    ],
+    [
+      58,
+      "Hype Play"
+    ],
+    [
+      60,
+      "Amusement Park"
+    ],
+    [
+      62,
+      "Nibiru Arena"
+    ],
+    [
+      64,
+      "The Fool"
+    ]
+  ],
+  "artists": [
+    [
+      6,
+      "Black Coffee"
+    ],
+    [
+      10,
+      "Timbaland"
+    ],
+    [
+      18,
+      "Busta Rhymes"
+    ],
+    [
+      8,
+      "Ozuna"
+    ],
+    [
+      12,
+      "Jeon Somi"
+    ]
+  ],
+  "captions": {
+    "17": "Any-Day · 24 Jun – 5 Sep 2027",
+    "56": "Live concerts · from 79 RON",
+    "58": "5,000sqm playground",
+    "60": "Wild rides for wild nights",
+    "62": "Six festivals · July & August 2027",
+    "64": "Stand-up comedy by the sea"
+  },
+  "shows": [
+    [
+      101,
+      "BDLP",
+      "24 Jun 2027",
+      79
+    ],
+    [
+      102,
+      "Luis Gabriel",
+      "25 Jun 2027",
+      79
+    ],
+    [
+      103,
+      "Iuly Neamțu",
+      "26 Jun 2027",
+      79
+    ],
+    [
+      104,
+      "Tzancă Uraganu",
+      "27 Jun 2027",
+      79
+    ],
+    [
+      105,
+      "Luis Gabriel",
+      "1 Jul 2027",
+      79
+    ],
+    [
+      106,
+      "Tzancă Uraganu",
+      "2 Jul 2027",
+      79
+    ],
+    [
+      107,
+      "Iuly Neamțu",
+      "4 Jul 2027",
+      79
+    ],
+    [
+      108,
+      "BDLP",
+      "4 Jul 2027",
+      79
+    ]
+  ],
+  "lineups": {
+    "19": "Becky G · Lucenzo",
+    "22": "Europe · Alternosfera · Bosquito · Cargo · IRIS · Phoenix · Vița de Vie",
+    "20": "2 Unlimited · ATC · C-Block · Haddaway · Nana",
+    "21": "Robin Thicke"
+  }
+}

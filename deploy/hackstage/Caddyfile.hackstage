@@ -1,0 +1,18 @@
+
+# ---- hackstage (Crew Engine demo: engine + deck, Beach, Please! app, Nibiru app) ----
+(hackstage_common) {
+	encode zstd gzip
+	header X-Robots-Tag "noindex, nofollow"
+}
+hackstage.ayalialexandru.com, hackstage.2-29-170-158.nip.io {
+	import hackstage_common
+	reverse_proxy 127.0.0.1:8093
+}
+bp.hackstage.ayalialexandru.com, bp.hackstage.2-29-170-158.nip.io {
+	import hackstage_common
+	reverse_proxy 127.0.0.1:8094
+}
+nibiru.hackstage.ayalialexandru.com, nibiru.hackstage.2-29-170-158.nip.io {
+	import hackstage_common
+	reverse_proxy 127.0.0.1:8095
+}

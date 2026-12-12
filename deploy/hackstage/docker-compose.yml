@@ -1,0 +1,44 @@
+# HackStage demo on the Hetzner box: /opt/hackstage (this file + crew_engine/ beach_please_clone/ nibiru_clone/ + .env)
+#   hackstage.<domain>          -> crew (engine, /deck presentation, /stage, /admin)  127.0.0.1:8093
+#   bp.hackstage.<domain>       -> bp     (Beach, Please! app)                         127.0.0.1:8094
+#   nibiru.hackstage.<domain>   -> nibiru (Nibiru app)                                 127.0.0.1:8095
+# .env (not in the repo): OPENAI_API_KEY, ADMIN_PIN
+name: hackstage
+services:
+  crew:
+    build: ./crew_engine
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SITE_DOMAINS: hackstage.ayalialexandru.com,hackstage.2-29-170-158.nip.io
+    volumes:
+      - crew-data:/data
+    ports:
+      - "127.0.0.1:8093:8080"
+  bp:
+    build: ./beach_please_clone
+    restart: unless-stopped
+    environment:
+      CREW_URL: http://crew:8080
+    volumes:
+      - bp-data:/data
+    ports:
+      - "127.0.0.1:8094:8080"
+    depends_on:
+      - crew
+  nibiru:
+    build: ./nibiru_clone
+    restart: unless-stopped
+    environment:
+      CREW_URL: http://crew:8080
+      PUBLIC_URL: https://nibiru.hackstage.ayalialexandru.com
+    volumes:
+      - nb-data:/data
+    ports:
+      - "127.0.0.1:8095:8080"
+    depends_on:
+      - crew
+volumes:
+  crew-data:
+  bp-data:
+  nb-data:
