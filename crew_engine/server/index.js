@@ -21,9 +21,11 @@ import { all, getSetting, setSetting } from "./db.js";
 import { avatarInfo, startAvatar, pickAvatar, deleteAvatar, purgeOrphans, recentAvatars, AVATAR_DIR, FILE_RE } from "./avatar.js";
 import { linkDevice, onDevice, listAccounts, createDemo } from "./accounts.js";
 import { deckLive } from "./deck.js";
+import { growthState, offers, joinAccel, onPost, settle, setCity, step, setSim, setAutopilot, scan, launchOn, stopAccel, resetGrowth } from "./growth.js";
+import { CITIES } from "./catalog.js";
 
 const PORT = Number(process.env.PORT || 4180);
-const ADMIN_PIN = process.env.ADMIN_PIN || "hackstage";
+const ADMIN_PIN = process.env.ADMIN_PIN || "0000";
 const LAN = Object.values(os.networkInterfaces()).flat().find((i) => i && i.family === "IPv4" && !i.internal)?.address;
 const DIST = path.join(ROOT, "dist");
 
@@ -161,8 +163,31 @@ api.get("/config", async (req, res) => {
     segments: SEGMENTS.map((s) => ({ id: s.id, ro: s.ro, en: s.en })),
     rules: { friendPct: FRIEND_PCT, tiers: CREATOR_TIERS, holdDays: POST_HOLD_DAYS },
     avatars: avatarInfo(),
+    // live sales accelerators: offers and challenges the AI launched where a category is not selling
+    offers: offers(),
+    cities: CITIES.map(({ id, ro, en }) => ({ id, ro, en })),
     now: now(), clockOffset: clockOffset(),
   });
+});
+
+// AI Sales Radar: pace per category, accelerators, what the engine learned, the national league (stage, deck, apps)
+api.get("/growth", (req, res) => res.json(growthState()));
+// the deck starts / stops the simulated market without the PIN: a run is 40 steps of demo data, then it stops by itself
+api.post("/growth/sim", (req, res) => {
+  limit(req, "sim", 20, 60e3);
+  res.json(setSim(!!req.body?.on, { keep: true }));
+});
+api.post("/accel/:id/join", (req, res) => {
+  const u = needUser(req);
+  limit(req, "accel", 30, 60e3);
+  joinAccel(u, req.params.id);
+  settle();
+  res.json(profile(getUser(u.id)));
+});
+api.post("/city", (req, res) => {
+  const u = needUser(req);
+  setCity(u, req.body?.city);
+  res.json(profile(getUser(u.id)));
 });
 
 // the web deck (/deck): live vote, newcomers and counters for the rewards bar
@@ -270,7 +295,9 @@ api.get("/shop", (req, res) => res.json(shopFor(req.user)));
 api.post("/checkout", (req, res) => {
   const u = needUser(req);
   limit(req, "checkout", 20, 60e3);
-  res.json({ order: checkout(u, req.body || {}), profile: profile(getUser(u.id)) });
+  const order = checkout(u, req.body || {});
+  settle();
+  res.json({ order, profile: profile(getUser(u.id)) });
 });
 api.post("/redeem", (req, res) => {
   const u = needUser(req);
@@ -289,7 +316,8 @@ api.post("/posts", async (req, res) => {
   const link = shareLink(req, u);
   const checks = await checkPost({ platform: b.platform || u.social_platform, url: b.url, caption: b.caption, code: u.code, festival_id: b.festival_id, link, lang: u.lang });
   const post = submitPost(getUser(u.id), b, checks);
-  res.json({ post, profile: profile(getUser(u.id)) });
+  const accel = onPost(getUser(u.id), post);
+  res.json({ post, accel, profile: profile(getUser(u.id)) });
 });
 api.post("/ai/caption", async (req, res) => {
   const u = needUser(req);
@@ -386,6 +414,20 @@ admin.post("/ai/plan", async (req, res) => {
 });
 admin.post("/ai/apply", (req, res) => res.json(applyPlan(Number(req.body?.id))));
 admin.post("/ai/clear", (req, res) => res.json(clearAi()));
+admin.get("/growth", (req, res) => res.json(growthState()));
+admin.post("/growth/step", (req, res) => res.json(step(req.body?.n)));
+admin.post("/growth/sim", (req, res) => res.json(setSim(!!req.body?.on)));
+admin.post("/growth/autopilot", (req, res) => res.json(setAutopilot(!!req.body?.on)));
+admin.post("/growth/scan", (req, res) => {
+  const a = scan();
+  res.json({ launched: a ? a.id : null, kind: a?.kind ?? null, title_ro: a?.title_ro ?? null, title_en: a?.title_en ?? null });
+});
+admin.post("/growth/launch", (req, res) => {
+  const b = req.body || {};
+  const a = launchOn(String(b.festival_id || ""), String(b.slot_id || ""), b.kind ? String(b.kind) : null);
+  res.json({ launched: a.id, kind: a.kind, title_ro: a.title_ro, title_en: a.title_en });
+});
+admin.post("/growth/:id/stop", (req, res) => res.json(stopAccel(req.params.id)));
 admin.post("/clock", (req, res) => {
   const days = Math.max(-30, Math.min(30, Number(req.body?.days) || 0));
   shiftClock(days * DAY);
@@ -407,6 +449,7 @@ admin.post("/impersonate", (req, res) => {
   res.json({ ok: true, code: u.code });
 });
 admin.post("/reset", (req, res) => {
+  resetGrowth();
   seedAll({ force: true });
   purgeOrphans();
   loadClock();

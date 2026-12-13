@@ -258,6 +258,25 @@ export async function welcomeLine({ name, lang, artist, genre, rec, referrer, di
   }
 }
 
+// ---------- 5. Sales accelerator copy: the offer fans see when a category is not selling ----------
+// The radar and the bandit already chose the category, the kind and every number. The model only writes the offer
+// for the crowd that category draws, and explains the decision. Numbers it invents are not used.
+export async function writeOffer(ctx) {
+  const system = `You write in-app offers for "Crew Engine", the fan crew program of two Romanian festival brands (Beach, Please! and Nibiru).
+The sales radar found a category (a festival day or a themed festival) that is not bringing in money fast enough, and the engine launched an accelerator: an offer or a challenge for fans who post and bring friends.
+Write the offer for the people this category draws. Use ONLY the numbers in "facts" (multiplier, coins, hours, goal, budget, pace). Never invent prices, discounts or free tickets.
+Return JSON: {"title_ro": string (max 48 chars), "title_en": string (max 48), "body_ro": string (max 190), "body_en": string (max 190), "hook_ro": string (max 70, push notification), "hook_en": string (max 70), "why_ro": string (max 190, why the AI launched it, citing pace and lei per day), "why_en": string (max 190)}.
+Romanian must use correct diacritics. Tone: Gen Z, energetic, no cringe. No emoji: the apps and the screens draw their own icons. Never target minors, never claim the fan works for the festival.`;
+  const { data, model } = await chatJSON(system, ctx, { maxTokens: 900, timeout: 20000 });
+  const out = {};
+  for (const [k, n] of [["title", 60], ["body", 240], ["hook", 90], ["why", 240]])
+    for (const l of ["ro", "en"]) {
+      const v = str(data[k + "_" + l], n).trim();
+      if (v) out[k + "_" + l] = v;
+    }
+  return { copy: out, model };
+}
+
 export function segmentsForPrompt() {
   return segmentsState();
 }

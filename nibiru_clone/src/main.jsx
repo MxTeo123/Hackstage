@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { getSession, purchase } from "./api";
 import Checkout from "./Checkout";
-import { useCrew, useLang, Invite, Hub, Share, Post, Shop, Wallet, Bought, Journey, JourneyCard, Chibi, Ugc, Accounts, Terms, Avatar, topBoost, paidTickets, cimg, appLink, Coin } from "./crew";
+import { useCrew, useLang, Invite, Hub, Share, Post, Shop, Wallet, Bought, Journey, JourneyCard, Chibi, Ugc, Accounts, Terms, Avatar, topBoost, paidTickets, cimg, appLink, Coin, Offers, OffersStrip, OfferPop } from "./crew";
 import catalog from "../catalog.json";
 import "./style.css";
 
@@ -152,6 +152,7 @@ function Home({ open, go, show, me }) {
         <b>Promenada Nibiru</b>Any-Day · 15 RON　 →
       </button>
       <JourneyCard {...crew.kit} />
+      <OffersStrip {...crew.kit} />
       {crew.err && (
         <p className="cr-msg bad">{en ? "Crew Engine isn't responding (port 4180)." : "Crew Engine nu răspunde (portul 4180)."}</p>
       )}
@@ -368,6 +369,7 @@ function App() {
   return (
     <CrewCtx.Provider value={{ ...crew, lang: i18n.lang, L: i18n.L, kit }}>
       <main>
+        <OfferPop {...kit} hidden={sheet === "offers" || sheet === "invite"} />
         {offline && <div className="notice">Reconnecting…</div>}
         {page !== 3 && (
           <header>
@@ -506,6 +508,7 @@ function App() {
           {sheet === "bought" && order && <Bought {...kit} order={order} />}
           {sheet === "invite" && <Invite {...kit} code={ref} params={adParams} />}
           {sheet === "crew" && <Hub {...kit} />}
+          {sheet === "offers" && <Offers {...kit} />}
           {sheet === "journey" && <Journey {...kit} />}
           {sheet === "chibi" && <Chibi {...kit} />}
           {sheet === "ugc" && <Ugc {...kit} />}

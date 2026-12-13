@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   LayoutDashboard, Bot, Gift, Users, Camera, Vote, CreditCard, Megaphone, FlaskConical, Clock, FastForward, RotateCcw, Sparkles, Play,
-  Check, X, ShieldCheck, Trash2, ExternalLink, Flame, Cpu, Download, MonitorPlay, Shuffle, Undo2, UserPlus, LogIn, Radio,
+  Check, X, ShieldCheck, Trash2, ExternalLink, Flame, Cpu, Download, MonitorPlay, Shuffle, Undo2, UserPlus, LogIn, Radio, Radar,
 } from "lucide-react";
 import { useI18n } from "../i18n.jsx";
 import { adm, adminPin, api } from "../api.js";
@@ -9,6 +9,7 @@ import { useData, fmt, compact, pct, ago, dur, useNow, navigate, SERIES, FEST_CO
 import { Logo, LangToggle, Badge, Coin, Spinner, QR, Seg, CopyBtn, Progress, useToast } from "../components/ui.jsx";
 import { LineChart, BarList, Meter, Funnel, SegmentedBar, Stat } from "../components/charts.jsx";
 import QRCode from "qrcode";
+import GrowthTab from "./Growth.jsx";
 
 const useTT = () => {
   const { lang } = useI18n();
@@ -58,6 +59,7 @@ function PinGate({ onOk }) {
 
 const TABS = [
   ["overview", LayoutDashboard, "Overview", "Overview"],
+  ["growth", Radar, "AI Radar & oferte", "AI Radar & offers"],
   ["ai", Bot, "AI Engine", "AI Engine"],
   ["rewards", Gift, "Reward-uri & Shop", "Rewards & Shop"],
   ["crew", Users, "Crew", "Crew"],
@@ -99,6 +101,7 @@ function Console() {
         ) : (
           <>
             {tab === "overview" && <Overview d={ov.data} />}
+            {tab === "growth" && <GrowthTab />}
             {tab === "ai" && <AiTab ov={ov.data} />}
             {tab === "rewards" && <RewardsTab />}
             {tab === "crew" && <CrewTab />}

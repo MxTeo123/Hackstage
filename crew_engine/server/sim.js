@@ -4,6 +4,7 @@ import { createUser, saveAnswer, checkout, festivalsState, findByCode, getUser, 
 import { SEGMENTS } from "./catalog.js";
 import { galleryPick } from "./avatar.js";
 import { VOTE_W } from "./seed.js";
+import { pickCity } from "./growth.js";
 
 const NAMES = "Ada Bia Cezar Dani Eva Fabi Geo Ilie Jojo Kira Leo Mira Nae Oana Pia Rux Sami Tia Uli Vali".split(" ");
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -17,7 +18,7 @@ const pickW = (entries) => {
 function simulatePerson({ refCode, segment, buyRate, utm_source = "sim" }) {
   const u = createUser({ name: pick(NAMES) + " " + Math.floor(Math.random() * 90 + 10), lang: Math.random() < 0.7 ? "ro" : "en", segment, utm_source, ref: refCode, is_seed: 2 });
   const img = galleryPick(Math.floor(Math.random() * 12));
-  run("UPDATE users SET avatar=?, avatar_fest=? WHERE id=?", img, img.includes("/nb-") ? "nibiru" : "bp", u.id);
+  run("UPDATE users SET avatar=?, avatar_fest=?, city=? WHERE id=?", img, img.includes("/nb-") ? "nibiru" : "bp", pickCity(), u.id);
   // simulated people answer in one of the two apps, with that app's crowd taste
   const fest = Math.random() < 0.55 ? "bp" : "nibiru";
   const [qa, aw] = VOTE_W[fest].artist;

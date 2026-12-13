@@ -10,7 +10,7 @@ import {
   X,
   Flame,
 } from "lucide-react";
-import { useCrew, useLang, Invite, Buy, Hub, Share, Post, Shop, Wallet, Journey, JourneyCard, Chibi, Ugc, Accounts, Terms, Avatar, topBoost, paidTickets, appLink, Coin } from "./crew";
+import { useCrew, useLang, Invite, Buy, Hub, Share, Post, Shop, Wallet, Journey, JourneyCard, Chibi, Ugc, Accounts, Terms, Avatar, topBoost, paidTickets, appLink, Coin, Offers, OffersStrip, OfferPop } from "./crew";
 import "./style.css";
 const params = new URLSearchParams(location.search);
 const ref = (params.get("ref") || "").trim().slice(0, 24);
@@ -238,6 +238,7 @@ function App() {
     ];
   return (
     <main>
+      <OfferPop {...kit} hidden={page === "offers" || page === "invite"} />
       {tab === 0 && (
         <>
           <div className="ticker">
@@ -273,6 +274,7 @@ function App() {
             </div>
           </header>
           <JourneyCard {...kit} />
+          <OffersStrip {...kit} />
           {crew.err && (
             <p className="cr-msg bad center">
               {ro
@@ -432,6 +434,7 @@ function App() {
           {page === "accounts" && <Accounts {...kit} />}
           {page === "terms" && <Terms crew={crew} i18n={i18n} open />}
           {page === "crew" && <Hub {...kit} />}
+          {page === "offers" && <Offers {...kit} />}
           {page === "share" && <Share {...kit} />}
           {page === "post" && <Post {...kit} />}
           {page === "shop" && <Shop {...kit} />}

@@ -9,7 +9,7 @@ Mac-ul găzduiește trei servere. Aplicațiile festivalurilor au sistemul Crew (
 | Beach, Please! | [http://172.20.10.13:4178/](http://172.20.10.13:4178/) | Sub cronometru apare cardul **START YOUR JOURNEY** cu chibi-uri |
 | Nibiru | [http://172.20.10.13:4179/](http://172.20.10.13:4179/) | Sub Promenada Nibiru apare cardul **Start your journey** |
 | Ecran mare (proiector) | [http://172.20.10.13:4180/stage](http://172.20.10.13:4180/stage) | Sub QR scrie „în aplicația Beach, Please!”. Tasta `4` = Chibi wall |
-| Admin | [http://172.20.10.13:4180/admin](http://172.20.10.13:4180/admin) | PIN `hackstage`. Bulina „OpenAI on” e verde. În Demo controls, „Avatare chibi 3D” arată furnizorul |
+| Admin | [http://172.20.10.13:4180/admin](http://172.20.10.13:4180/admin) | PIN `0000`. Bulina „OpenAI on” e verde. În Demo controls, „Avatare chibi 3D” arată furnizorul |
 
 La verificarea din 12 decembrie 2026, toate patru au răspuns cu HTTP 200 de pe Mac, iar fluxurile au fost parcurse într-un browser de telefon simulat. Testul pe un telefon fizic rămâne necesar. IP-ul poate fi diferit după reconectarea la Wi-Fi.
 

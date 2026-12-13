@@ -179,6 +179,22 @@ const DICT = {
     paidCoins: "plătit cu coins", checkin: "Arată QR-ul la intrare",
     wbTitle: "Brățara cashless", balance: "Sold", coupons: "Pe brățară", used: "folosit", activeLbl: "activ",
     txTitle: "Plăți la festival", noWb: "Brățara apare automat când ai bilet.", vouchers: "Vouchere",
+    // AI offers (sales accelerators) and the national league
+    offKicker: "Oferte AI · live", offTitle: "Unde are nevoie", offEm: "festivalul de tine",
+    offSub: "AI-ul urmărește vânzările pe fiecare zi și festival. Unde nu vin bani, lansează o ofertă sau o provocare doar pentru crew. Se schimbă în timp real.",
+    offNone: "Acum toate categoriile vând în ritm. Când una rămâne în urmă, AI-ul lansează aici o ofertă nouă.",
+    offAll: "Toate ofertele AI ({n}) →", offNew: "Ofertă nouă de la AI", offSee: "Vezi", offHide: "Închide",
+    offAi: "AI · live", offEnds: "încă {t}", offEnded: "s-a terminat", offSpots: "{n}/{m} au completat",
+    offWhy: "De ce acum", offGet: "Primești", offTake: "Intru →", offIn: "Ești înăuntru", offDone: "Completat ✓",
+    offOther: "la {name}", offOpen: "Deschide {name} ↗",
+    k_flash: "Flash", k_ugc: "Provocare UGC", k_quest: "Crew Quest", k_battle: "Bătălia orașelor",
+    actFlash: "Invită prieteni →", actUgc: "Postează acum →", actQuest: "Invită {n} prieteni →", actBattle: "Invită pentru {city} →",
+    progQuest: "{n}/{m} prieteni au luat bilet", progFlash: "{n} prieteni au luat bilet cu boost-ul", progUgc: "Postarea ta o completează",
+    offJoined: "Ești în {title}.", offCompleted: "{title} completată: {reward}.",
+    lgKicker: "Liga națională Crew", lgTitle: "Orașul tău", lgEm: "contra țării",
+    lgSub: "Un prieten care cumpără = 100 XP pentru orașul tău. 200 XP pe categoriile unde AI-ul are nevoie de vânzări. Provocările completate aduc XP în plus.",
+    lgPick: "Pentru ce oraș joci?", lgYou: "Joci pentru {city} · locul {rank}", lgToday: "+{xp} azi", lgMembers: "{n} în crew", lgChange: "Schimbă orașul",
+    err_offer_ended: "Oferta s-a terminat.", err_offer_full: "Toate locurile sunt luate.", err_pick_city: "Alege întâi orașul pentru care joci (jos, Liga națională).", err_unknown_city: "Oraș necunoscut.",
     // errors
     err_insufficient_coins: "Nu ai destui coins.", err_wrong_track: "Reward-ul e doar pentru cei cu bilet.",
     err_link_social_first: "Conectează întâi contul de Instagram/TikTok.", err_invalid_handle: "Username invalid.",
@@ -267,6 +283,21 @@ const DICT = {
     paidCoins: "paid with coins", checkin: "Show this QR at the gate",
     wbTitle: "Cashless wristband", balance: "Balance", coupons: "On the wristband", used: "used", activeLbl: "active",
     txTitle: "Festival payments", noWb: "Your wristband appears once you have a ticket.", vouchers: "Vouchers",
+    offKicker: "AI offers · live", offTitle: "Where the festival", offEm: "needs you",
+    offSub: "The AI watches sales for every day and festival. Where money isn't coming in, it launches an offer or a challenge just for the crew. It changes in real time.",
+    offNone: "Every category is selling on pace right now. When one falls behind, the AI launches a new offer here.",
+    offAll: "All AI offers ({n}) →", offNew: "New offer from the AI", offSee: "See", offHide: "Close",
+    offAi: "AI · live", offEnds: "{t} left", offEnded: "ended", offSpots: "{n}/{m} completed",
+    offWhy: "Why now", offGet: "You get", offTake: "I'm in →", offIn: "You're in", offDone: "Completed ✓",
+    offOther: "at {name}", offOpen: "Open {name} ↗",
+    k_flash: "Flash", k_ugc: "UGC challenge", k_quest: "Crew Quest", k_battle: "City battle",
+    actFlash: "Invite friends →", actUgc: "Post now →", actQuest: "Invite {n} friends →", actBattle: "Invite for {city} →",
+    progQuest: "{n}/{m} friends bought", progFlash: "{n} friends bought with the boost", progUgc: "Your post completes it",
+    offJoined: "You're in {title}.", offCompleted: "{title} completed: {reward}.",
+    lgKicker: "National Crew League", lgTitle: "Your city", lgEm: "vs the country",
+    lgSub: "A friend who buys = 100 XP for your city. 200 XP on the categories where the AI needs sales. Completed challenges add more.",
+    lgPick: "Which city do you play for?", lgYou: "You play for {city} · rank {rank}", lgToday: "+{xp} today", lgMembers: "{n} in the crew", lgChange: "Change city",
+    err_offer_ended: "This offer has ended.", err_offer_full: "Every spot is taken.", err_pick_city: "Pick your city first (below, National League).", err_unknown_city: "Unknown city.",
     err_insufficient_coins: "Not enough coins.", err_wrong_track: "This reward is for ticket holders only.",
     err_link_social_first: "Link your Instagram/TikTok account first.", err_invalid_handle: "Invalid username.",
     err_rate_limited: "Too many tries, wait a bit.", err_sold_out: "Sold out.", err_no_session: "Join the crew first.",
@@ -993,6 +1024,7 @@ export function Hub({ crew, i18n, fid, go }) {
         <p>{t("coinsBy", { bp: b.available.bp, nb: b.available.nibiru })}</p>
         {b.pending.total > 0 && <p className="cr-lock">🔒 {t("coinsPending", { n: b.pending.total })}</p>}
       </article>
+      <OffersStrip {...{ crew, i18n, fid, go }} />
       <button className={ui.secondary + " cr-ugc-cta"} onClick={() => go("ugc")}>
         {t("ugcCta")}
       </button>
@@ -1071,6 +1103,7 @@ export function Hub({ crew, i18n, fid, go }) {
           </li>
         ))}
       </ul>
+      <League {...{ crew, i18n }} />
       <ShopStrip {...{ crew, i18n, fid, go }} />
       <Accounts {...{ crew, i18n, fid, go }} />
     </div>
@@ -2273,6 +2306,259 @@ export function ShopStrip({ crew, i18n, fid, go }) {
         ))}
       </div>
     </div>
+  );
+}
+
+// ---------- AI offers: the sales accelerators the engine launches where a category is not selling ----------
+// Offers come with /me (with this fan's progress) or, before an account exists, with /config.
+// Times use the engine's clock (the demo clock can run ahead), so the countdown follows the simulation.
+const KIND_ICON = { flash: "⚡", ugc: "🎬", quest: "👯", battle: "🏙️" };
+export function liveOffers(crew, fid) {
+  const list = crew.me?.offers || crew.cfg?.offers || [];
+  return [...list].sort((a, b) => (b.festival_id === fid) - (a.festival_id === fid) || b.starts_at - a.starts_at);
+}
+const engineNow = (crew) => crew.me?.now || crew.cfg?.now || Date.now();
+const cityName = (crew, L, id) => {
+  const c = (crew.me?.league?.cities || crew.cfg?.cities || []).find((x) => x.id === id);
+  return c ? L(c) : "";
+};
+
+function OfferCard({ o, crew, i18n, fid, go, compact = false, onMsg }) {
+  const { t, L } = i18n;
+  const ui = BTN[fid];
+  const [busy, setBusy] = useState(false);
+  const [why, setWhy] = useState(false);
+  const left = o.ends_at - engineNow(crew);
+  const e = o.entry;
+  const other = o.festival_id !== fid;
+  const fname = o.festival || "";
+  async function take() {
+    if (!crew.user) return go("journey");
+    setBusy(true);
+    try {
+      crew.setMe(await crewApi(`/accel/${o.id}/join`, { method: "POST", body: {} }));
+      buzz(20);
+      onMsg?.({ ok: true, text: t("offJoined", { title: L(o, "title_") }) });
+    } catch (err) {
+      onMsg?.({ text: errText(t, err) });
+    } finally {
+      setBusy(false);
+    }
+  }
+  const act = () => (o.kind === "ugc" ? go("post") : go("share"));
+  const actTxt =
+    o.kind === "ugc" ? t("actUgc") : o.kind === "quest" ? t("actQuest", { n: o.goal }) : o.kind === "battle" ? t("actBattle", { city: cityName(crew, L, crew.user?.city) || "?" }) : t("actFlash");
+  const prog =
+    !e || e.status === "done"
+      ? null
+      : o.kind === "quest"
+        ? t("progQuest", { n: e.progress, m: o.goal })
+        : o.kind === "ugc"
+          ? t("progUgc")
+          : t("progFlash", { n: e.progress });
+  return (
+    <article className={"cr-offer k-" + o.kind + (compact ? " compact" : "") + (e?.status === "done" ? " done" : "")}>
+      <div className="cr-offer-top">
+        <span className="cr-aichip">✦ {t("offAi")}</span>
+        <span className="cr-offer-kind">
+          {KIND_ICON[o.kind]} {t("k_" + o.kind)}
+          {o.kind === "flash" ? " " + o.multiplier + "×" : ""}
+        </span>
+        <span className="cr-offer-left">{left > 0 ? t("offEnds", { t: inTime(t, left) }) : t("offEnded")}</span>
+      </div>
+      <div className="cr-offer-main">
+        {o.img && <img src={cimg(o.img)} alt="" loading="lazy" />}
+        <div>
+          <b className="cr-offer-t">{L(o, "title_")}</b>
+          {other && <small className="cr-offer-other">{t("offOther", { name: fname })}</small>}
+          {!compact && <p>{L(o, "body_")}</p>}
+        </div>
+      </div>
+      <p className="cr-offer-get">
+        🎁 <span>{t("offGet")}:</span> {L(o, "reward_")}
+      </p>
+      <div className="cr-offer-bar" aria-hidden="true">
+        <i style={{ width: Math.min(100, (o.claims / Math.max(1, o.max_claims)) * 100) + "%" }} />
+      </div>
+      <small className="cr-offer-spots">{t("offSpots", { n: o.claims, m: o.max_claims })}</small>
+      {!compact && (
+        <button className="cr-offer-whyb" onClick={() => setWhy(!why)} aria-expanded={why}>
+          ✦ {t("offWhy")} {why ? "▴" : "▾"}
+        </button>
+      )}
+      {why && <p className="cr-offer-why">{L(o, "why_")}</p>}
+      {prog && <p className="cr-offer-prog">{prog}</p>}
+      {e?.status === "done" ? (
+        <p className="cr-offer-ok">{t("offDone")}</p>
+      ) : other ? (
+        <a className={ui.secondary + " cr-offer-go"} href={appLink(o.festival_id, crew.cfg)}>
+          {t("offOpen", { name: fname })}
+        </a>
+      ) : e ? (
+        <button className={ui.primary + " cr-offer-go"} onClick={act}>
+          {actTxt}
+        </button>
+      ) : (
+        <button className={ui.primary + " cr-offer-go"} onClick={take} disabled={busy || left <= 0}>
+          {t("offTake")}
+        </button>
+      )}
+    </article>
+  );
+}
+
+// the home screen and the crew hub: the two newest offers and a link to all of them
+export function OffersStrip({ crew, i18n, fid, go }) {
+  const { t } = i18n;
+  const [msg, setMsg] = useState(null);
+  const list = liveOffers(crew, fid);
+  if (!list.length) return null;
+  return (
+    <div className="cr-offers-strip">
+      <div className="cr-strip-h">
+        <small>✦ {t("offKicker")}</small>
+        <button onClick={() => go("offers")}>{t("offAll", { n: list.length })}</button>
+      </div>
+      {list.slice(0, 2).map((o) => (
+        <OfferCard key={o.id} {...{ o, crew, i18n, fid, go }} compact onMsg={setMsg} />
+      ))}
+      <Msg m={msg} />
+    </div>
+  );
+}
+
+export function Offers({ crew, i18n, fid, go }) {
+  const { t } = i18n;
+  const [msg, setMsg] = useState(null);
+  const list = liveOffers(crew, fid);
+  return (
+    <div className="cr cr-offers cr-enter">
+      <label className="cr-kicker">✦ {t("offKicker")}</label>
+      <h1 className="cr-h">
+        {t("offTitle")} <em>{t("offEm")}</em>
+      </h1>
+      <p className="cr-muted">{t("offSub")}</p>
+      <Msg m={msg} />
+      {!list.length && <p className="cr-msg ok">{t("offNone")}</p>}
+      {list.map((o) => (
+        <OfferCard key={o.id} {...{ o, crew, i18n, fid, go }} onMsg={setMsg} />
+      ))}
+      <League {...{ crew, i18n, onMsg: setMsg }} />
+    </div>
+  );
+}
+
+// a new offer slides in from the top, wherever the fan is in the app
+export function OfferPop({ crew, i18n, fid, go, hidden = false }) {
+  const { t, L } = i18n;
+  const [pop, setPop] = useState(null);
+  const list = liveOffers(crew, fid);
+  const ids = list.map((o) => o.id).join(",");
+  useEffect(() => {
+    if (!crew.cfg) return;
+    let seen = [];
+    try {
+      seen = JSON.parse(localStorage.crew_seen_offers || "[]");
+    } catch {}
+    const fresh = list.filter((o) => !seen.includes(o.id)).sort((a, b) => b.starts_at - a.starts_at)[0];
+    try {
+      localStorage.crew_seen_offers = JSON.stringify([...new Set([...seen, ...list.map((o) => o.id)])].slice(-60));
+    } catch {}
+    if (fresh) {
+      setPop(fresh);
+      buzz([30, 40, 30]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ids, !!crew.cfg]);
+  useEffect(() => {
+    if (!pop) return;
+    const id = setTimeout(() => setPop(null), 7000);
+    return () => clearTimeout(id);
+  }, [pop]);
+  if (!pop || hidden) return null;
+  return (
+    <div className={"cr-pop k-" + pop.kind} role="status">
+      <span className="cr-pop-ic">{KIND_ICON[pop.kind]}</span>
+      <div>
+        <small>✦ {t("offNew")}</small>
+        <b>{L(pop, "hook_") || L(pop, "title_")}</b>
+      </div>
+      <button
+        onClick={() => {
+          setPop(null);
+          go("offers");
+        }}
+      >
+        {t("offSee")}
+      </button>
+      <button className="cr-pop-x" onClick={() => setPop(null)} aria-label={t("offHide")}>
+        ×
+      </button>
+    </div>
+  );
+}
+
+// the national league: cities ranked by XP, the fan picks the city they play for
+export function League({ crew, i18n, onMsg }) {
+  const { t, L, lang } = i18n;
+  const lg = crew.me?.league;
+  const [pick, setPick] = useState(false);
+  if (!lg) return null;
+  const top = lg.top || [];
+  const max = Math.max(1, ...top.map((c) => c.xp));
+  async function choose(city) {
+    try {
+      crew.setMe(await crewApi("/city", { method: "POST", body: { city } }));
+      setPick(false);
+    } catch (err) {
+      onMsg?.({ text: errText(t, err) });
+    }
+  }
+  const fmt = (n) => Math.round(n).toLocaleString(lang === "en" ? "en-GB" : "ro-RO");
+  return (
+    <article className="cr-league">
+      <small className="cr-kicker">🏆 {t("lgKicker")}</small>
+      <h2 className="cr-h q">
+        {t("lgTitle")} <em>{t("lgEm")}</em>
+      </h2>
+      <p className="cr-muted">{t("lgSub")}</p>
+      {lg.city && lg.mine && !pick ? (
+        <p className="cr-league-you">
+          {t("lgYou", { city: L(lg.mine), rank: lg.mine.rank })}{" "}
+          <button className="cr-link" onClick={() => setPick(true)}>
+            {t("lgChange")}
+          </button>
+        </p>
+      ) : (
+        <div className="cr-league-pick">
+          <b>{t("lgPick")}</b>
+          <div>
+            {lg.cities.map((c) => (
+              <button key={c.id} className={lg.city === c.id ? "on" : ""} onClick={() => choose(c.id)}>
+                {L(c)}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <ol className="cr-league-list">
+        {top.map((c) => (
+          <li key={c.id} className={c.id === lg.city ? "me" : ""}>
+            <span className="r">{c.rank}</span>
+            <span className="n">
+              {L(c)}
+              <small>{t("lgMembers", { n: c.members })}</small>
+            </span>
+            <i>
+              <b style={{ width: (c.xp / max) * 100 + "%" }} />
+            </i>
+            <span className="x">
+              {fmt(c.xp)} XP{c.day > 0 && <em>{t("lgToday", { xp: fmt(c.day) })}</em>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </article>
   );
 }
 

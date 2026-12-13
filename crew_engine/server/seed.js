@@ -2,6 +2,7 @@
 import { run, one, all, wipe, setSetting, getSetting, MIGRATED } from "./db.js";
 import { FESTIVALS, REWARDS, QUESTIONS, SEGMENTS, HOST, GENRE_SEGMENT } from "./catalog.js";
 import { galleryPick } from "./avatar.js";
+import { seedGrowth, ensureGrowth } from "./growth.js";
 import {
   createUser, checkout, saveAnswer, linkSocial, submitPost, runVerifier, redeem, posCharge,
   festivalsState, getUser, DAY, resetClock, now,
@@ -195,6 +196,7 @@ export function seedAll({ force = false } = {}) {
     syncQuestions();
     if (MIGRATED.answers) migrateAnswers();
     seedAvatars();
+    ensureGrowth();
     return false;
   }
   wipe();
@@ -202,6 +204,7 @@ export function seedAll({ force = false } = {}) {
   seedCatalog();
   seedHistory();
   seedAvatars();
+  seedGrowth();
   setSetting("seeded_at", Date.now());
   return true;
 }

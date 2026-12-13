@@ -92,8 +92,32 @@ CREATE INDEX IF NOT EXISTS avatars_user ON avatars(user_id);
 CREATE TABLE IF NOT EXISTS devices(device TEXT NOT NULL, user_id TEXT NOT NULL, last_at INTEGER, PRIMARY KEY(device, user_id));
 `);
 const userCols = new Set(db.prepare("PRAGMA table_info(users)").all().map((c) => c.name));
-for (const [col, type] of [["avatar", "TEXT"], ["avatar_fest", "TEXT"], ["is_demo", "INTEGER DEFAULT 0"], ["consent_at", "INTEGER"]])
+for (const [col, type] of [["avatar", "TEXT"], ["avatar_fest", "TEXT"], ["is_demo", "INTEGER DEFAULT 0"], ["consent_at", "INTEGER"], ["city", "TEXT"]])
   if (!userCols.has(col)) db.exec(`ALTER TABLE users ADD COLUMN ${col} ${type}`);
+
+// AI Sales Radar, sales accelerators and the national league (growth.js).
+db.exec(`
+CREATE TABLE IF NOT EXISTS sales_log(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, festival_id TEXT, slot_id TEXT, qty INTEGER, source TEXT, accel_id TEXT, at INTEGER);
+CREATE INDEX IF NOT EXISTS sales_log_at ON sales_log(at);
+CREATE TABLE IF NOT EXISTS accelerators(
+  id TEXT PRIMARY KEY, kind TEXT, festival_id TEXT, slot_id TEXT, status TEXT,
+  title_ro TEXT, title_en TEXT, body_ro TEXT, body_en TEXT, hook_ro TEXT, hook_en TEXT, why_ro TEXT, why_en TEXT, reward_ro TEXT, reward_en TEXT,
+  multiplier INTEGER DEFAULT 1, bonus INTEGER DEFAULT 0, goal INTEGER DEFAULT 1, xp INTEGER DEFAULT 0, max_claims INTEGER, claims INTEGER DEFAULT 0,
+  budget_lei INTEGER, cost_lei REAL DEFAULT 0, contrib_lei REAL DEFAULT 0, base_vel REAL, pace0 REAL, extra INTEGER DEFAULT 0, attributed REAL DEFAULT 0,
+  lift_est REAL, lift_obs REAL, roi REAL, tried INTEGER, source TEXT, model TEXT, note_ro TEXT, note_en TEXT, winner TEXT,
+  starts_at INTEGER, ends_at INTEGER, ended_at INTEGER, is_seed INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS accel_entries(
+  accel_id TEXT NOT NULL, user_id TEXT NOT NULL, status TEXT DEFAULT 'joined', progress INTEGER DEFAULT 0, created_at INTEGER, done_at INTEGER,
+  PRIMARY KEY(accel_id, user_id));
+CREATE TABLE IF NOT EXISTS ai_decisions(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, accel_id TEXT, festival_id TEXT, slot_id TEXT, ro TEXT, en TEXT, created_at INTEGER);
+CREATE TABLE IF NOT EXISTS league_bonus(id INTEGER PRIMARY KEY AUTOINCREMENT, city TEXT, xp INTEGER, ro TEXT, en TEXT, created_at INTEGER);
+`);
+// strategy: why an accelerator ended (target, weak, roi…), what it replaced, and the structured side of a decision
+if (!hasCol("accelerators", "end_why")) db.exec("ALTER TABLE accelerators ADD COLUMN end_why TEXT");
+if (!hasCol("accelerators", "origin")) db.exec("ALTER TABLE accelerators ADD COLUMN origin TEXT");
+if (!hasCol("ai_decisions", "data")) db.exec("ALTER TABLE ai_decisions ADD COLUMN data TEXT");
 
 const cache = new Map();
 export const q = (sql) => {
@@ -133,5 +157,7 @@ export function wipe() {
   db.exec(`DELETE FROM users; DELETE FROM tickets; DELETE FROM referrals; DELETE FROM posts; DELETE FROM ledger;
     DELETE FROM rewards; DELETE FROM redemptions; DELETE FROM wristbands; DELETE FROM wb_items; DELETE FROM pos_tx;
     DELETE FROM questions; DELETE FROM answers; DELETE FROM segments; DELETE FROM activity; DELETE FROM ai_runs;
-    DELETE FROM boosts; DELETE FROM slots; DELETE FROM avatars; DELETE FROM devices; DELETE FROM settings WHERE k != 'join_target';`);
+    DELETE FROM boosts; DELETE FROM slots; DELETE FROM avatars; DELETE FROM devices;
+    DELETE FROM sales_log; DELETE FROM accelerators; DELETE FROM accel_entries; DELETE FROM ai_decisions; DELETE FROM league_bonus;
+    DELETE FROM settings WHERE k NOT IN ('join_target', 'growth_autopilot');`);
 }

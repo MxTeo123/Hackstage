@@ -34,4 +34,4 @@ ssh root@2.29.170.158 'cd /opt/hackstage && tar -xzf - && chown -R root:root . &
 - Admin PIN: `ssh root@2.29.170.158 'grep ADMIN_PIN /opt/hackstage/.env'`
 - Logs: `ssh root@2.29.170.158 'cd /opt/hackstage && docker compose logs --tail 50 crew'`
 - Empty the room before the pitch: `docker compose down && docker volume rm hackstage_crew-data hackstage_bp-data hackstage_nb-data && docker compose up -d`. This deletes every account and every vote.
-- New OpenAI key: edit `/opt/hackstage/.env`, then run `docker compose up -d crew`.
+- New OpenAI key or PIN: edit `/opt/hackstage/.env`, then run `docker compose up -d --no-deps --force-recreate crew` (a plain `up -d` keeps the old container).

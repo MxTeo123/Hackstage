@@ -12,11 +12,11 @@ export const FESTIVALS = [
     hero: "/img/bp/crowd.jpg",
     tag: "#BeachPleaseCrew",
     slots: [
-      { id: "d1", ro: "Ziua 1", en: "Day 1", capacity: 45000, base_sold: 39800, price: 129, img: "/img/bp/crowd.jpg" },
-      { id: "d2", ro: "Ziua 2", en: "Day 2", capacity: 45000, base_sold: 21400, price: 129, img: "/img/bp/crowd.jpg" },
-      { id: "d3", ro: "Ziua 3", en: "Day 3", capacity: 45000, base_sold: 41200, price: 149, img: "/img/bp/crowd.jpg" },
-      { id: "d4", ro: "Ziua 4", en: "Day 4", capacity: 45000, base_sold: 26300, price: 149, img: "/img/bp/crowd.jpg" },
-      { id: "d5", ro: "Ziua 5", en: "Day 5", capacity: 45000, base_sold: 43900, price: 149, img: "/img/bp/crowd.jpg" },
+      { id: "d1", start: "2027-07-07", ro: "Ziua 1", en: "Day 1", capacity: 45000, base_sold: 39800, price: 129, img: "/img/bp/crowd.jpg" },
+      { id: "d2", start: "2027-07-08", ro: "Ziua 2", en: "Day 2", capacity: 45000, base_sold: 21400, price: 129, img: "/img/bp/crowd.jpg" },
+      { id: "d3", start: "2027-07-09", ro: "Ziua 3", en: "Day 3", capacity: 45000, base_sold: 41200, price: 149, img: "/img/bp/crowd.jpg" },
+      { id: "d4", start: "2027-07-10", ro: "Ziua 4", en: "Day 4", capacity: 45000, base_sold: 26300, price: 149, img: "/img/bp/crowd.jpg" },
+      { id: "d5", start: "2027-07-11", ro: "Ziua 5", en: "Day 5", capacity: 45000, base_sold: 43900, price: 149, img: "/img/bp/crowd.jpg" },
     ],
   },
   {
@@ -29,12 +29,12 @@ export const FESTIVALS = [
     hero: "/img/nibiru/5.jpg",
     tag: "#NibiruCrew",
     slots: [
-      { id: "galaxia", ro: "Galaxia · 15–18 iul", en: "Galaxia · Jul 15–18", capacity: 12000, base_sold: 10100, price: 539, img: "/img/nibiru/19.jpg" },
-      { id: "nebula", ro: "Nebula X · 22–25 iul", en: "Nebula X · Jul 22–25", capacity: 12000, base_sold: 5200, price: 199, img: "/img/nibiru/24.jpg" },
-      { id: "rock", ro: "Rock Days · 31 iul–1 aug", en: "Rock Days · Jul 31–Aug 1", capacity: 8000, base_sold: 3900, price: 239, img: "/img/nibiru/22.jpg" },
-      { id: "kpop", ro: "K-Pop Days · 6–8 aug", en: "K-Pop Days · Aug 6–8", capacity: 9000, base_sold: 8300, price: 439, img: "/img/nibiru/23.jpg" },
-      { id: "stardust", ro: "Stardust · 13–15 aug", en: "Stardust · Aug 13–15", capacity: 10000, base_sold: 4100, price: 239, img: "/img/nibiru/20.jpg" },
-      { id: "retro", ro: "Retrograde · 27–29 aug", en: "Retrograde · Aug 27–29", capacity: 10000, base_sold: 7400, price: 469, img: "/img/nibiru/21.jpg" },
+      { id: "galaxia", start: "2027-07-15", ro: "Galaxia · 15–18 iul", en: "Galaxia · Jul 15–18", capacity: 12000, base_sold: 10100, price: 539, img: "/img/nibiru/19.jpg" },
+      { id: "nebula", start: "2027-07-22", ro: "Nebula X · 22–25 iul", en: "Nebula X · Jul 22–25", capacity: 12000, base_sold: 5200, price: 199, img: "/img/nibiru/24.jpg" },
+      { id: "rock", start: "2027-07-31", ro: "Rock Days · 31 iul–1 aug", en: "Rock Days · Jul 31–Aug 1", capacity: 8000, base_sold: 3900, price: 239, img: "/img/nibiru/22.jpg" },
+      { id: "kpop", start: "2027-08-06", ro: "K-Pop Days · 6–8 aug", en: "K-Pop Days · Aug 6–8", capacity: 9000, base_sold: 8300, price: 439, img: "/img/nibiru/23.jpg" },
+      { id: "stardust", start: "2027-08-13", ro: "Stardust · 13–15 aug", en: "Stardust · Aug 13–15", capacity: 10000, base_sold: 4100, price: 239, img: "/img/nibiru/20.jpg" },
+      { id: "retro", start: "2027-08-27", ro: "Retrograde · 27–29 aug", en: "Retrograde · Aug 27–29", capacity: 10000, base_sold: 7400, price: 469, img: "/img/nibiru/21.jpg" },
     ],
   },
 ];
@@ -202,5 +202,18 @@ export const GENRE_FIT = {
   other: { festival_id: "nibiru", slot_id: "rock" },
 };
 
+// National crew league: every crew member can play for a city. lon/lat place the city on the deck's map of Romania,
+// w is how often simulated people come from there.
+export const CITIES = [
+  { id: "buc", ro: "București", en: "Bucharest", lon: 26.1, lat: 44.43, w: 30 },
+  { id: "cluj", ro: "Cluj-Napoca", en: "Cluj-Napoca", lon: 23.6, lat: 46.77, w: 16 },
+  { id: "iasi", ro: "Iași", en: "Iași", lon: 27.59, lat: 47.16, w: 12 },
+  { id: "tm", ro: "Timișoara", en: "Timișoara", lon: 21.23, lat: 45.75, w: 11 },
+  { id: "cta", ro: "Constanța", en: "Constanța", lon: 28.63, lat: 44.18, w: 10 },
+  { id: "bv", ro: "Brașov", en: "Brașov", lon: 25.61, lat: 45.65, w: 9 },
+  { id: "cv", ro: "Craiova", en: "Craiova", lon: 23.8, lat: 44.32, w: 6 },
+  { id: "sb", ro: "Sibiu", en: "Sibiu", lon: 24.15, lat: 45.79, w: 6 },
+];
+export const cityById = (id) => CITIES.find((c) => c.id === id);
 export const festivalById = (id) => FESTIVALS.find((f) => f.id === id);
 export const HOST = { id: "host", code: "HACK", name: "HackStage Crew" };

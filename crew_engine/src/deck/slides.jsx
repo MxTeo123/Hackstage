@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LiveSlide, QRArt, useDeckData } from "./live.jsx";
 import { LINKEDIN } from "./text.js";
+import { Engine, RadarSlide, StrategySlide, LeagueSlide, Anywhere } from "./growth.jsx";
 
 const R = ({ d = 0, as: Tag = "div", className = "", children, ...p }) => (
   <Tag className={"rv " + className} style={{ "--d": d, ...(p.style || {}) }} {...p}>
@@ -87,7 +88,7 @@ function Intro() {
   );
 }
 
-// ---------- 1 · title: the logo draws itself, then the name ----------
+// ---------- 1 · title: the logo draws itself, then the name, then what it is ----------
 function Title({ T }) {
   return (
     <div className="s-title">
@@ -104,6 +105,9 @@ function Title({ T }) {
           </span>
         ))}
       </h1>
+      <p className="tsub">
+        <span className="lime">{T.sub[0]}</span> <span className="pink">{T.sub[1]}</span>
+      </p>
     </div>
   );
 }
@@ -549,9 +553,6 @@ function Reach({ T, active, dir, next }) {
           {T.segs[i]}
         </span>
       ))}
-      <p className="foot" style={{ "--t": "4.1s" }}>
-        {T.foot}
-      </p>
     </div>
   );
 }
@@ -680,7 +681,6 @@ function Finale({ T, active }) {
   const layer = (look, i) => (
     <div className={"layer " + look}>
       <video ref={(el) => (vids.current[i] = el)} src={FINALE[look].video} poster={FINALE[look].poster} muted loop playsInline autoPlay preload="auto" />
-      <em className="tag">{T.styles[look]}</em>
     </div>
   );
   const card = (who, bg) => (
@@ -743,9 +743,14 @@ export const SLIDES = [
   { id: "high", C: High, t: "high" },
   { id: "tree", C: Tree, t: "tree" },
   { id: "flows", C: Flows, t: "flows" },
+  { id: "engine", C: Engine, t: "engine" },
   { id: "money", C: Money, t: "money" },
   { id: "live", C: Live, t: "live", dots: false },
   { id: "reach", C: Reach, t: "reach", dots: false },
   { id: "ai", C: Ai, t: "ai" },
+  { id: "radar", C: RadarSlide, t: "radar" },
+  { id: "strategy", C: StrategySlide, t: "strategy" },
+  { id: "league", C: LeagueSlide, t: "league" },
+  { id: "anywhere", C: Anywhere, t: "anywhere" },
   { id: "finale", C: Finale, t: "finale" },
 ];

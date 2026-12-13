@@ -523,6 +523,8 @@ export function saveAnswer(u, question_id, option_id, at = now(), festival_id = 
 }
 
 // ---------- profile ----------
+// other modules add their part of the profile here (growth.js: live offers, the city league)
+export const profileHooks = [];
 export function profile(u) {
   u = getUser(u.id);
   const fest = festivalsState();
@@ -548,7 +550,7 @@ export function profile(u) {
   const referrer = getUser(u.referred_by);
   const answers = Object.fromEntries(all("SELECT question_id, option_id FROM answers WHERE user_id=?", u.id).map((a) => [a.question_id, a.option_id]));
   return {
-    user: { code: u.code, name: u.name, lang: u.lang, segment: u.segment, taste: u.taste, social_platform: u.social_platform, social_handle: u.social_handle, avatar: u.avatar, avatar_fest: u.avatar_fest, is_demo: !!u.is_demo, created_at: u.created_at },
+    user: { code: u.code, name: u.name, lang: u.lang, segment: u.segment, taste: u.taste, city: u.city || null, social_platform: u.social_platform, social_handle: u.social_handle, avatar: u.avatar, avatar_fest: u.avatar_fest, is_demo: !!u.is_demo, created_at: u.created_at },
     avatar_job: one("SELECT id, status, festival_id, provider, error, created_at, done_at FROM avatars WHERE user_id=? ORDER BY created_at DESC LIMIT 1", u.id) || null,
     track: holder ? "holder" : "creator",
     referrer: referrer ? { name: display(referrer), code: referrer.code, avatar: referrer.avatar } : null,
@@ -565,6 +567,7 @@ export function profile(u) {
     recommendation: recommend(u, fest),
     boosts: topBoosts(fest),
     now: now(),
+    ...Object.assign({}, ...profileHooks.map((h) => h(u))),
   };
 }
 

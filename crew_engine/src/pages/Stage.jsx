@@ -7,8 +7,8 @@ import { Logo, LangToggle, QR, Badge } from "../components/ui.jsx";
 import { PollCards, Network, Meter, SegmentedBar } from "../components/charts.jsx";
 
 const TXT = {
-  ro: { via: { bp: "în aplicația Beach, Please!", nibiru: "în aplicația Nibiru", crew: "" }, scan: "Scanează și intră în crew", room: "Sala", all: "Sala + demo", people: "în crew", votes: "voturi", tickets: "bilete", coins: "coins", inRoom: "în sală acum", poll: "Vot live", needs: "Nevoi & AI", network: "Rețeaua crew", auto: "Auto", needsT: "Unde are nevoie festivalul de vânzări", ai: "Planul AI", noAi: "Rulează AI Engine din Admin ca să vezi planul aici.", ads: "Bugetul de ads «refer a friend» pe audiențe", feed: "Live", host: "HackStage (gazdă)", holder: "Cu bilet", creator: "Creator (a postat)", friend: "Invitat", avg: "medie", boosts: "Boost-uri active", wall: "Chibi wall", wallT: "Toată lumea are un chibi", made: "făcute din poze cu AI", wallHint: "Scanează QR-ul, încarcă o poză și apari aici în 3D.", wallEmpty: "Primul chibi apare aici imediat ce cineva își încarcă poza.", ai3: "AI", reset: "Reset demo", resetT: "Resetezi datele demo?", resetP: "Se șterg oamenii din sală, voturile, biletele, coins-urile și chibi-urile făcute din poze. Istoricul demo (~50 de persoane) se regenerează, iar ceasul revine la ora reală. Nu se poate anula.", pin: "PIN admin", pinBad: "PIN greșit.", cancel: "Anulează", doReset: "Resetează", resetting: "Se resetează…", resetOk: "Date demo resetate", resetErr: "Resetul n-a mers. Încearcă din nou." },
-  en: { via: { bp: "in the Beach, Please! app", nibiru: "in the Nibiru app", crew: "" }, scan: "Scan to join the crew", room: "Room", all: "Room + demo", people: "in the crew", votes: "votes", tickets: "tickets", coins: "coins", inRoom: "in the room now", poll: "Live vote", needs: "Needs & AI", network: "Crew network", auto: "Auto", needsT: "Where the festival needs sales", ai: "AI plan", noAi: "Run the AI Engine from Admin to see the plan here.", ads: "«Refer a friend» ad budget by audience", feed: "Live", host: "HackStage (host)", holder: "Has ticket", creator: "Creator (posted)", friend: "Invited", avg: "avg", boosts: "Active boosts", wall: "Chibi wall", wallT: "Everyone gets a chibi", made: "made from photos with AI", wallHint: "Scan the QR, upload a photo and show up here in 3D.", wallEmpty: "The first chibi shows up here as soon as someone uploads a photo.", ai3: "AI", reset: "Reset demo", resetT: "Reset the demo data?", resetP: "This deletes the people in the room, votes, tickets, coins and chibis made from photos. The demo history (~50 people) is regenerated and the clock goes back to real time. It can't be undone.", pin: "Admin PIN", pinBad: "Wrong PIN.", cancel: "Cancel", doReset: "Reset", resetting: "Resetting…", resetOk: "Demo data reset", resetErr: "The reset failed. Try again." },
+  ro: { via: { bp: "în aplicația Beach, Please!", nibiru: "în aplicația Nibiru", crew: "" }, scan: "Scanează și intră în crew", room: "Sala", all: "Sala + demo", people: "în crew", votes: "voturi", tickets: "bilete", coins: "coins", inRoom: "în sală acum", poll: "Vot live", needs: "Nevoi & AI", network: "Rețeaua crew", auto: "Auto", needsT: "Unde are nevoie festivalul de vânzări", ai: "Planul AI", noAi: "Rulează AI Engine din Admin ca să vezi planul aici.", ads: "Bugetul de ads «refer a friend» pe audiențe", feed: "Live", host: "HackStage (gazdă)", holder: "Cu bilet", creator: "Creator (a postat)", friend: "Invitat", avg: "medie", boosts: "Boost-uri active", wall: "Chibi wall", wallT: "Toată lumea are un chibi", made: "făcute din poze cu AI", wallHint: "Scanează QR-ul, încarcă o poză și apari aici în 3D.", wallEmpty: "Primul chibi apare aici imediat ce cineva își încarcă poza.", ai3: "AI", reset: "Reset demo", resetT: "Resetezi datele demo?", resetP: "Se șterg oamenii din sală, voturile, biletele, coins-urile și chibi-urile făcute din poze. Istoricul demo (~50 de persoane) se regenerează, iar ceasul revine la ora reală. Nu se poate anula.", pin: "PIN admin", pinBad: "PIN greșit.", cancel: "Anulează", doReset: "Resetează", resetting: "Se resetează…", resetOk: "Date demo resetate", resetErr: "Resetul n-a mers. Încearcă din nou.", radar: "AI Radar", radarT: "Unde nu se vinde, AI-ul lansează oferte", liveAcc: "Oferte AI live acum", noAcc: "Nicio ofertă live. Radarul caută categorii care nu vând.", league: "Liga națională Crew", decisions: "Ce a decis AI-ul", extra: "bilete în plus", extra1: "bilet în plus", net: "contribuție netă", gap: "lipsă/zi", pace: "din ritmul necesar = ținta", left: "încă {t}h", spots: "{n}/{m} locuri", st: { cold: "rece", slow: "lent", near: "aproape", ok: "peste medie", hot: "nivel satisfăcut", full: "plin", park: "pauză 48h" } },
+  en: { via: { bp: "in the Beach, Please! app", nibiru: "in the Nibiru app", crew: "" }, scan: "Scan to join the crew", room: "Room", all: "Room + demo", people: "in the crew", votes: "votes", tickets: "tickets", coins: "coins", inRoom: "in the room now", poll: "Live vote", needs: "Needs & AI", network: "Crew network", auto: "Auto", needsT: "Where the festival needs sales", ai: "AI plan", noAi: "Run the AI Engine from Admin to see the plan here.", ads: "«Refer a friend» ad budget by audience", feed: "Live", host: "HackStage (host)", holder: "Has ticket", creator: "Creator (posted)", friend: "Invited", avg: "avg", boosts: "Active boosts", wall: "Chibi wall", wallT: "Everyone gets a chibi", made: "made from photos with AI", wallHint: "Scan the QR, upload a photo and show up here in 3D.", wallEmpty: "The first chibi shows up here as soon as someone uploads a photo.", ai3: "AI", reset: "Reset demo", resetT: "Reset the demo data?", resetP: "This deletes the people in the room, votes, tickets, coins and chibis made from photos. The demo history (~50 people) is regenerated and the clock goes back to real time. It can't be undone.", pin: "Admin PIN", pinBad: "Wrong PIN.", cancel: "Cancel", doReset: "Reset", resetting: "Resetting…", resetOk: "Demo data reset", resetErr: "The reset failed. Try again.", radar: "AI Radar", radarT: "Where it doesn't sell, the AI launches offers", liveAcc: "Live AI offers", noAcc: "No live offer. The radar is looking for categories that don't sell.", league: "National Crew league", decisions: "What the AI decided", extra: "extra tickets", extra1: "extra ticket", net: "net contribution", gap: "gap/day", pace: "of the needed pace = target", left: "{t}h left", spots: "{n}/{m} spots", st: { cold: "cold", slow: "slow", near: "close", ok: "above average", hot: "target met", full: "full", park: "resting 48h" } },
 };
 
 export default function Stage() {
@@ -31,7 +31,7 @@ export default function Stage() {
   useEffect(() => {
     const k = (e) => {
       if (e.target.tagName === "INPUT" || document.querySelector(".stage-modal")) return;
-      if (["1", "2", "3", "4"].includes(e.key)) setSlide(Number(e.key) - 1);
+      if (["1", "2", "3", "4", "5"].includes(e.key)) setSlide(Number(e.key) - 1);
       if (e.key === "a") setAuto((x) => !x);
       if (e.key === "r") setScope((s) => (s === "room" ? "all" : "room"));
       if (e.key === "f") document.documentElement.requestFullscreen?.();
@@ -52,7 +52,7 @@ export default function Stage() {
           <Radio size={16} /> LIVE
         </span>
         <div className="stage-tabs">
-          {[T.poll, T.needs, T.network, T.wall].map((x, i) => (
+          {[T.poll, T.needs, T.network, T.wall, T.radar].map((x, i) => (
             <button key={i} className={slide === i ? "on" : ""} onClick={() => setSlide(i)}>
               <kbd>{i + 1}</kbd> {x}
             </button>
@@ -211,6 +211,8 @@ export default function Stage() {
             )}
 
             {slide === 3 && <ChibiWall wall={s.wall} T={T} />}
+
+            {slide === 4 && <StageRadar T={T} />}
           </section>
         </main>
       )}
@@ -245,7 +247,111 @@ export default function Stage() {
   );
 }
 
-const SLIDES = 4;
+const SLIDES = 5;
+
+// the AI sales radar on the big screen: what doesn't sell, what the AI launched, what it learned, which city leads
+const KIND_ICO = { flash: Flame, ugc: Camera, quest: UserPlus, battle: Users };
+const noEmoji = (s) => String(s || "").replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").replace(/\s{2,}/g, " ").trim();
+function StageRadar({ T }) {
+  const { lang } = useI18n();
+  const g = useData(() => api("/growth"), { types: ["growth", "purchase", "reset", "clock", "post", "verify"], gap: 500 });
+  const d = g.data;
+  if (!d) return null;
+  const nm = (x) => (lang === "ro" ? x.name_ro : x.name_en);
+  const L2 = (x, k) => x[k + "_" + lang] ?? x[k + "_ro"];
+  const live = d.accelerators.filter((a) => a.status === "live");
+  const rows = d.radar.filter((r) => r.status !== "full");
+  const maxXp = Math.max(1, ...d.league.map((c) => c.xp));
+  return (
+    <div className="sr">
+      <div className="sr-l">
+        <h2>{T.radarT}</h2>
+        {rows.map((r) => (
+          <div key={r.festival_id + r.slot_id} className={"sr-row s-" + r.status}>
+            <span className="sr-name">
+              <i style={{ background: FEST_COLOR[r.festival_id] }} /> <span>{nm(r)}</span>
+              {r.accel && <Bot size={16} className="sr-ai" aria-label={lang === "ro" ? d.rules.kinds[r.accel.kind].ro : d.rules.kinds[r.accel.kind].en} />}
+            </span>
+            <div className="sr-pace">
+              <i style={{ width: Math.min(100, ((r.pace || 0) / 1.5) * 100) + "%" }} />
+              <u style={{ left: (1.1 / 1.5) * 100 + "%" }} />
+            </div>
+            <b>{Math.round((r.pace || 0) * 100)}%</b>
+            <span className="sr-st">{r.parked_until && !r.accel ? T.st.park : r.status === "ok" ? (r.pace >= 1 ? T.st.ok : T.st.near) : T.st[r.status]}</span>
+            <span className="sr-gap">{r.gap_day ? fmt(r.gap_day, lang) + " lei" : ""}</span>
+          </div>
+        ))}
+        <div className="sr-legend">
+          <span>
+            <u /> 110% {T.pace}
+          </span>
+          <span>{T.gap}</span>
+        </div>
+        <div className="sr-tot">
+          <div>
+            <b>+{fmt(d.totals.extra, lang)}</b>
+            <small>{T.extra}</small>
+          </div>
+          <div>
+            <b>{fmt(d.totals.net, lang)} lei</b>
+            <small>{T.net}</small>
+          </div>
+          <div>
+            <b>{Math.round(d.totals.roi * 100)}%</b>
+            <small>ROI</small>
+          </div>
+        </div>
+      </div>
+      <div className="sr-r">
+        <h3>
+          <Sparkles size={18} /> {T.liveAcc}
+        </h3>
+        {live.length === 0 && <p className="muted">{T.noAcc}</p>}
+        <div className="sr-accs">
+          {live.slice(0, 4).map((a) => {
+            const K = KIND_ICO[a.kind] || Bot;
+            return (
+              <div key={a.id} className={"sr-acc k-" + a.kind}>
+                <div className="sr-acc-h">
+                  <K size={16} /> {lang === "ro" ? a.kind_ro : a.kind_en}
+                  <small>{T.left.replace("{t}", Math.max(0, Math.round((a.ends_at - d.now) / 3600e3)))}</small>
+                </div>
+                <b>{noEmoji(L2(a, "hook"))}</b>
+                <span className="muted">{nm(a)}</span>
+                <div className="sr-acc-n">
+                  <span>+{a.extra} {a.extra === 1 ? T.extra1 : T.extra}</span>
+                  <span>{T.spots.replace("{n}", a.claims).replace("{m}", a.max_claims)}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="sr-bottom">
+          <div>
+            <h3>{T.league}</h3>
+            {d.league.slice(0, 5).map((c) => (
+              <div key={c.id} className="sr-city">
+                <span>
+                  {c.rank}. {lang === "ro" ? c.ro : c.en}
+                </span>
+                <i style={{ width: (c.xp / maxXp) * 100 + "%" }} />
+                <b>{fmt(c.xp, lang)}</b>
+              </div>
+            ))}
+          </div>
+          <div>
+            <h3>{T.decisions}</h3>
+            {d.decisions.slice(0, 4).map((x) => (
+              <p key={x.id} className={"sr-dec d-" + x.kind}>
+                {lang === "ro" ? x.ro : x.en}
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // what just happened, the moment it happens: a card per new event, with the person's chibi, for ~7 s
 const POP_ICON = { join: UserPlus, scan: QrCode, vote: Vote, purchase: Ticket, avatar: Sparkles, post: Camera, verified: Camera, tier: Flame, nextstep: Gift, redeem: Gift, reward: Coins, ai: Bot };

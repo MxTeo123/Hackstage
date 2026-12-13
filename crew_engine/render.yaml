@@ -13,7 +13,7 @@ services:
       - key: OPENAI_API_KEY
         sync: false
       - key: ADMIN_PIN
-        generateValue: true
+        value: "0000"
       - key: OPENAI_MODEL
         value: gpt-5.4-mini
       - key: HF_API_KEY_ID
